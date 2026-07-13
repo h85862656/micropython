@@ -17,11 +17,26 @@ cd ../ports/unix && make submodules && make -j$(nproc)
 
 # 3. 執行程式
 ./build-standard/micropython
-# 或執行腳本
+```
+
+執行後會進入 MicroPython 的 REPL 互動環境，可直接輸入 Python 指令：
+
+```
+MicroPython v1.28.0 on 2026-04-06; linux [GCC 14.2.1] version
+Use Ctrl-D to exit, Ctrl-E for paste mode
+>>> print("Hello MicroPython!")
+Hello MicroPython!
+>>> import machine
+>>> machine.Pin(0, machine.Pin.OUT).value(1)
+```
+
+也可直接執行 Python 腳本：
+
+```bash
 ./build-standard/micropython your_script.py
 ```
 
-其他微控制器埠（如 ESP32、RP2040）需額外安裝對應工具鏈，詳見上游文件。
+其他微控制器埠（如 ESP32、RP2040）需額外安裝對應工具鏈並燒錄至開發板，詳見上游文件。
 
 ## 原始 README
 
